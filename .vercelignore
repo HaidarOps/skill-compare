@@ -1,0 +1,7 @@
+.env*
+!.env.example
+/runs
+/cache
+/skills
+/.next
+/node_modules

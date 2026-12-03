@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+/*
+ * Skill Compare tokens. Roles follow the product spec (§2.1): every role exists in
+ * both themes and only the values flip. Palette is our own: warm-grey "paper" neutrals,
+ * one signal colour (verdict lime, a highlighter that marks the winner), and two
+ * identity colours for the sides: A = indigo, B = persimmon (blue/orange stays distinct
+ * for the common colour-vision deficiencies). Text pairs are checked for WCAG AA.
+ */
+:root {
+  color-scheme: light;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface-muted: #f0f0ea;
+  --surface-sunk: #f4f4ef;
+  --fg: #16171a;
+  --muted-fg: #5f6159;
+  --border: rgb(22 23 26 / 0.12);
+  --border-strong: rgb(22 23 26 / 0.28);
+  --input: rgb(22 23 26 / 0.16);
+  --ring: rgb(22 23 26 / 0.45);
+  --primary: #16171a;
+  --on-primary: #fafaf7;
+
+  --accent: #c8f04a; /* fill only (selection, highlight, CTA) */
+  --on-accent: #16171a;
+  --accent-strong: #4a7212; /* lines and text that must read on the page */
+
+  --a: #3b4cc0;
+  --a-soft: #e8ebfb;
+  --a-line: #6574dc;
+  --b: #b4471a;
+  --b-soft: #fbeadf;
+  --b-line: #e0783f;
+
+  --good: #2a6e43;
+  --good-soft: #e1f2e6;
+  --bad: #b4233a;
+  --bad-soft: #fbe4e7;
+  --warn: #9a5b00;
+  --warn-soft: #fbf0da;
+
+  --scene-bg: #eeeee7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0e0f0d;
+    --surface: #171815;
+    --surface-muted: #21221e;
+    --surface-sunk: #121310;
+    --fg: #f1f2ec;
+    --muted-fg: #a2a49b;
+    --border: rgb(255 255 255 / 0.1);
+    --border-strong: rgb(255 255 255 / 0.24);
+    --input: rgb(255 255 255 / 0.14);
+    --ring: rgb(241 242 236 / 0.5);
+    --primary: #f1f2ec;
+    --on-primary: #0e0f0d;
+
+    --accent: #c8f04a;
+    --on-accent: #16171a;
+    --accent-strong: #c8f04a;
+
+    --a: #9da8f7;
+    --a-soft: #23284a;
+    --a-line: #7d8af0;
+    --b: #f29b6e;
+    --b-soft: #3a2418;
+    --b-line: #e6814d;
+
+    --good: #7fcb98;
+    --good-soft: #173022;
+    --bad: #f38a9a;
+    --bad-soft: #3a1a20;
+    --warn: #e7b25a;
+    --warn-soft: #33270f;
+
+    --scene-bg: #151613;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-sunk: var(--surface-sunk);
+  --color-fg: var(--fg);
+  --color-muted-fg: var(--muted-fg);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-a: var(--a);
+  --color-a-soft: var(--a-soft);
+  --color-a-line: var(--a-line);
+  --color-b: var(--b);
+  --color-b-soft: var(--b-soft);
+  --color-b-line: var(--b-line);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-scene: var(--scene-bg);
+}
+
+@theme {
+  /* Radii (product spec §2.4) */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+
+  /* Named easings (product spec §4, studio spec easing vocabulary) */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-decel: cubic-bezier(0.2, 0, 0, 1);
+  --ease-power3-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-power2-in: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+
+  /* Type scale (product spec §2.2, clamped for 390px per §5 "Mobile") */
+  --text-display: clamp(2.75rem, 9.5vw, 4.75rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 600;
+  --text-verdict: clamp(2.25rem, 7.5vw, 4.25rem);
+  --text-verdict--line-height: 1.05;
+  --text-verdict--letter-spacing: -0.035em;
+  --text-verdict--font-weight: 600;
+  --text-h1: clamp(2rem, 5vw, 3rem);
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(1.5rem, 3.2vw, 2.25rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h3: 1.125rem;
+  --text-h3--line-height: 1.4;
+  --text-h3--letter-spacing: -0.015em;
+  --text-lead: clamp(1.0625rem, 1.8vw, 1.25rem);
+  --text-lead--line-height: 1.5;
+  --text-stat: clamp(1.75rem, 4vw, 2.5rem);
+  --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.03em;
+
+  --animate-indeterminate: indeterminate 1.3s linear infinite;
+  --animate-skeleton: skeleton 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 0.9s linear infinite;
+  --animate-field-flash: field-flash 0.9s var(--ease-out-strong) 1;
+  --animate-march: march 1.2s linear infinite;
+}
+
+/* progressIndeterminate (product §4) */
+@keyframes indeterminate {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(320%); }
+}
+/* skeletonPulse (product §4) */
+@keyframes skeleton {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+/* fieldFlash (product §4), tinted with our accent */
+@keyframes field-flash {
+  0% { box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent-strong) 60%, transparent); background-color: color-mix(in oklab, var(--accent) 22%, var(--surface)); }
+  100% { box-shadow: 0 0 0 1px transparent; background-color: var(--surface); }
+}
+/* diagonalMarch (studio §4 #12) */
+@keyframes march {
+  from { background-position: 0 0; }
+  to { background-position: 22.627px 0; }
+}
+
+/* Studio §2.5 CSS-only textures */
+@utility diagonal-bg {
+  background-image: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--fg) 7%, transparent) 0 1px, transparent 1px 16px);
+}
+@utility lined-bg {
+  background-image: linear-gradient(to bottom, transparent calc(1lh - 1px), var(--border) calc(1lh - 1px));
+  background-size: 100% 1lh;
+}
+@utility caption-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 3rem;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  h1, h2, h3, p {
+    text-wrap: pretty;
+  }
+  input, textarea, select, button {
+    font: inherit;
+  }
+}
+
+/* ---------- Page transitions (studio §4 #1-2 curtain, simplified; product §4 slideInSide) ---------- */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back) {
+  animation:
+    150ms var(--ease-power2-in) both vt-fade reverse,
+    150ms var(--ease-power2-in) both vt-slide reverse;
+}
+::view-transition-old(.nav-forward) { --vt-offset: -24px; }
+::view-transition-old(.nav-back) { --vt-offset: 24px; }
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back) {
+  animation:
+    260ms steps(4, end) 120ms both vt-curtain,
+    400ms var(--ease-out-strong) 120ms both vt-slide;
+}
+::view-transition-new(.nav-forward) { --vt-offset: 24px; }
+::view-transition-new(.nav-back) { --vt-offset: -24px; }
+@keyframes vt-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes vt-slide {
+  from { translate: var(--vt-offset) 0; }
+  to { translate: 0 0; }
+}
+/* stepped reveal: the new page is uncovered top to bottom in discrete bands */
+@keyframes vt-curtain {
+  from { clip-path: inset(0 0 100% 0); opacity: 0.4; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
